@@ -3,15 +3,48 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Day 26 — incomplete starter</title>
+  <title>Day 26 — Skateboarding in the Rain</title>
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
 <body>
-  <header><h1>Day 26 — TODO: your own title</h1></header>
+  <header><h1>Day 26 — Skateboarding in the Rain</h1></header>
   <main>
-    <p>Incomplete starter. Follow this folder's README and complete its test record.</p>
+    <p>Skateboarding in the rain is an exhilarating experience that combines the thrill of skating with the unique challenges posed by wet conditions. The slick surface requires heightened balance and control, making every trick a test of skill. Rain can also create a serene atmosphere, with the sound of droplets adding to the ambiance. However, safety is paramount; wearing appropriate gear and being mindful of slippery spots is essential to enjoy this activity responsibly.</p>
     <!-- TODO: build the required semantic content and accessible controls/results. -->
+    <!--<form id="skateboard-form">
+      <div class="skate">
+        <label for="trick">Select a trick:</label>
+        <select id="trick" name="trick">
+          <option value="ollie">Ollie</option>
+          <option value="kickflip">Kickflip</option>
+          <option value="hardflip">Hardflip</option>
+        </select>
+      </div>
+      <button type="submit">Perform Trick</button>
+    </form>-->
+    <form id="skateboard-form">
+      <div class="skate">
+        <label for="skater-nickname">Skater Nickname:</label>
+        <input type="text" id="skater-nickname" name="skater-nickname">      
+      </div>
+        <!--<legend>Select a trick:</legend>
+        <div class="skate">
+          <input type="radio" id="ollie" name="trick" value="Ollie" required>
+          <label for="ollie">Ollie</label>
+        </div>
+        <div class="skate">
+          <input type="radio" id="kickflip" name="trick" value="Kickflip">
+          <label for="kickflip">Kickflip</label>
+        </div>
+        <div class="skate">
+          <input type="radio" id="hardflip" name="trick" value="Hardflip">
+          <label for="hardflip">Hardflip</label>
+        </div>
+      </fieldset>-->
+      <button type="submit">Perform Trick</button>
+    </form>
+    <p id="result" role="status" aria-live="polite"></p>
   </main>
   <footer><p><a href="../index.html">Back to daily exercises</a></p></footer>
 </body>
