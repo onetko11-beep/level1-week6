@@ -34,3 +34,26 @@ From the repository root, edit `daily-exercises/day-26/index.html`, `style.css`,
 - [ ] Intended changes are committed, pushed, and visible in your public repository.
 
 [Back to root README](../../README.md). Submit only the root public repository URL to Moodle Assignment 1; do not submit a day-folder or live URL. Submit the same root URL separately to Assignment 2. See the complete assignment in the Week 6 student pack for the rubric.
+
+
+## Explain Your Own Work
+
+### Form & Live Status Output
+
+In `daily-exercises/day-26/index.html`, I built `#skateboard-form` with a labeled text input (`#skater-nickname`) and a submit button (`Perform Trick`), paired with `<p id="result" role="status" aria-live="polite"></p>` below the form. Using `role="status"` and `aria-live="polite"` gives status and greeting updates an accessible live region without interrupting the user's flow.
+
+### Submission Handling, Trimming & Safe Rendering
+
+In `daily-exercises/day-26/script.js`, I attached a `submit` event listener to `#skateboard-form` and called `event.preventDefault()` so submitting the form updates `#result` on the page instead of reloading.
+
+For input handling and validation:
+
+- I read `nicknameInput.value.trim()` inside the `submit` handler so empty strings (`""`), whitespace-only inputs (like `"      "`), and inputs with surrounding spaces (like `"  PuddleHopper  "`) are normalized consistently.
+- When `trimmedNickname === ''`, I set `resultElement.textContent = 'Please enter a valid nickname.'`, return focus to `#skater-nickname`, and `return` early so the greeting branch does not run.
+- When a valid nickname is entered, I update `resultElement.textContent` with the greeting and `'skateboarding in the rain'`, then keep focus on `#skater-nickname`. Using `.textContent` instead of `.innerHTML` ensures inputs containing markup like `<b>Sky</b>` render as literal text rather than inserting HTML elements into the DOM.
+
+### Testing & What I Learned
+
+I documented my browser checks in `daily-exercises/day-26/TESTS.md` using Chrome 158 on Windows 11—covering empty and whitespace-only submissions, `Enter`/`Return` keyboard submission, surrounding spaces, literal `<b>Sky</b>` markup, keyboard focus and form controls, responsive sizing (`320 px` and `1280 px`), and DevTools Console errors.
+
+Testing also surfaced practical details around test accuracy: on one whitespace test, I accidentally typed literal quote marks around the spaces instead of spaces alone (which kept the value non-empty), and an early `Return` test behaved differently before a clean retest. Paying close attention to input focus, exact test inputs, and file saves makes test results much more reliable.
