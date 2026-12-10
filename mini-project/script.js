@@ -15,7 +15,7 @@ const workshops = [
   },
   {
     id: "ws-3",
-    title: "Vinyasa Flow",
+    title: "Vinyasa Flow Yoga",
     level: "Beginner",
     focus: "Energy and Flexibility",
   },
