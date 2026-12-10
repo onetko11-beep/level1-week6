@@ -1,3 +1,179 @@
-/* TODO: give your own workshop finder a readable responsive layout. */
-/* TODO: visibly style keyboard focus; keep labels and status readable. */
-/* Check 320 px and 1280 px; do not hide overflow to conceal layout problems. */
+:root {
+  --bg: #121212;
+  --surface: #181818;
+  --surface-elevated: #201c1d;
+  --ink: #f7f1f3;
+  --ink-muted: #c8b8be;
+  --pink: #e58ca3;
+  --pink-strong: #d46d89;
+  --pink-ink: #1b1014;
+  --pink-soft: rgba(229, 140, 163, 0.14);
+  --border: #4a353c;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  max-width: 100%;
+  overflow-x: hidden;
+  background:
+    radial-gradient(circle at top left, rgba(229, 140, 163, 0.12), transparent 45%),
+    var(--bg);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.55;
+}
+
+header,
+main,
+footer {
+  width: 100%;
+  max-width: 780px;
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+
+header {
+  padding-top: 2rem;
+  padding-bottom: 0.4rem;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(1.75rem, 4.5vw, 2.4rem);
+  line-height: 1.15;
+  color: var(--ink);
+}
+
+main {
+  padding-top: 0.5rem;
+  padding-bottom: 2rem;
+}
+
+main > p:first-of-type {
+  margin: 0 0 1.25rem;
+  color: var(--ink-muted);
+}
+
+form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1.1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+label {
+  flex: 1 1 100%;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--pink);
+}
+
+input[type="search"] {
+  flex: 1 1 12rem;
+  min-width: 0;
+  height: 2.75rem;
+  padding: 0 0.9rem;
+  font: inherit;
+  color: var(--ink);
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+input[type="search"]::placeholder {
+  color: var(--ink-muted);
+}
+
+input[type="search"]:hover {
+  border-color: var(--pink);
+}
+
+button[type="submit"] {
+  flex: 0 0 auto;
+  height: 2.75rem;
+  padding: 0 1.3rem;
+  font: inherit;
+  font-weight: 700;
+  color: var(--pink-ink);
+  background: var(--pink);
+  border: 1px solid var(--pink);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 150ms ease, transform 120ms ease;
+}
+
+button[type="submit"]:hover {
+  background: var(--pink-strong);
+  border-color: var(--pink-strong);
+  transform: translateY(-1px);
+}
+
+#status-message {
+  min-height: 1.5rem;
+  margin: 1.25rem 0 0.85rem;
+  padding: 0.35rem 0.75rem;
+  display: inline-block;
+  font-weight: 700;
+  color: var(--pink);
+  background: var(--pink-soft);
+  border: 1px solid rgba(229, 140, 163, 0.32);
+  border-radius: 999px;
+}
+
+#workshop-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.8rem;
+}
+
+#workshop-list li {
+  padding: 1rem 1.15rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--pink);
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+  transition: border-color 150ms ease, transform 150ms ease;
+}
+
+#workshop-list li:hover {
+  border-color: var(--pink);
+  transform: translateY(-1px);
+}
+
+footer {
+  padding-top: 0.75rem;
+  padding-bottom: 2.5rem;
+  border-top: 1px solid var(--border);
+}
+
+footer a {
+  color: var(--pink);
+  font-weight: 600;
+  text-underline-offset: 3px;
+}
+
+footer a:hover {
+  color: var(--pink-strong);
+}
+
+:focus-visible {
+  outline: 3px solid var(--pink);
+  outline-offset: 2px;
+}

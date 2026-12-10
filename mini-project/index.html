@@ -3,15 +3,28 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Workshop finder — incomplete starter</title>
+  <title>Yoga Workshop Finder</title>
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
 <body>
-  <header><h1>TODO: your fictional workshop finder</h1></header>
-  <main>
-    <p>Incomplete starter. Follow this folder's README to plan, build, test, and publish your own app.</p>
-    <!-- TODO: labeled search form, result container, polite status, and useful instructions. -->
+  <header><h1>Yoga Workshop Selector</h1></header>
+ <main>
+    <p>If you want to deepen your practice so that you can share the benefits of yoga with the world, use this workshop selector to find the right path for you.</p>  
+
+    <form id="workshop-form">
+      <label for="workshop-search">Search workshops by title</label>
+      <input
+        id="workshop-search"
+        name="query"
+        type="search"
+        placeholder="Try yin, flow, or arm"
+      >
+      <button type="submit">Search</button>
+    </form>
+
+    <p id="status-message" role="status" aria-live="polite"></p>
+    <ul id="workshop-list"></ul>
   </main>
   <footer><p><a href="../index.html">Back to Week 6</a></p></footer>
 </body>
