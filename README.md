@@ -4,9 +4,9 @@ This starter is intentionally incomplete. Replace TODOs with your own work and a
 
 **Due:** Sunday, December 6, 2026, 10:59 p.m. CST (America/Tegucigalpa).
 
-**Student repository:** TODO: `https://github.com/YOUR-USERNAME/level1-week6`
+**Student repository:** TODO: [github.com/onetko11-beep/level1-week6](https://github.com/onetko11-beep/level1-week6)
 
-**Live mini-project:** TODO: `https://YOUR-USERNAME.github.io/level1-week6/mini-project/`
+**Live mini-project:** TODO: [onetko11-beep.github.io/level1-week6/mini-project/index.html](https://onetko11-beep.github.io/level1-week6/mini-project/index.html)
 
 ## Start here
 
@@ -49,7 +49,7 @@ A successful push is not a successful deployment. Test the actual live mini-proj
 
 ## Your short explanation
 
-TODO: Explain the two assignment folders and one important Week 6 skill in your own words. State remaining issues honestly or write “no known remaining issue” after testing.
+The daily exercises built up to the mini project. The most difficult thing for me was getting a handle on the arrays with the loops. I had finished a lot of the daily-exercises before the code was available so some of my exercises may be different form the others. The main idea as I see it was to get a handle on having interactive elements on a page and how to perform a search that gives usable results.
 
 ## Moodle submission
 
