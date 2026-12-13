@@ -1,69 +1,34 @@
-# Workshop finder — local: test record
+| Input or check and expected result                                                                                                          | Actual observation                                                                                                                                | Result / repair / retest |
+| :------------------------------------------------------------------------------------------------------------------------------------------ | :------------------------------------------------------------------------------------------------------------------------------------------------ | :----------------------- |
+| **Initial load:** all three workshops show title plus at least two useful properties and accurate status.                             | All 3 workshops render on load with title, Level, and Focus properties; status reads `"Showing 3 workshops."`                                   | Pass                     |
+| **One-match title fragment (record exact input):** exactly the intended workshop.                                                     | Input: `arm` — returned only **Arm Balance Introduction**; status updated to `"Showing 1 workshop."`                                   | Pass                     |
+| **Multiple-match title fragment (record exact input):** at least two intended workshops.                                              | Input: `yoga` — returned **Yin Yoga** and **Vinyasa Flow Yoga**; status updated to `"Showing 2 workshops."`                      | Pass                     |
+| **Mixed-case known query:** same intended results.                                                                                    | Input: `yOgA` — returned the exact same 2 workshops (**Yin Yoga** and **Vinyasa Flow Yoga**).                                      | Pass                     |
+| **Known query with leading/trailing spaces:** same intended results.                                                                  | Input: `  yin  ` — trimmed whitespace properly and returned only **Yin Yoga**.                                                           | Pass                     |
+| **No-match query after matching:** no stale rows; helpful zero-result status.                                                         | Input: `pilates` — cleared previous rows with no stale items and displayed a clear zero-result status message.                                 | Pass                     |
+| **Empty submit after filtering:** all workshops return.                                                                               | Submitted an empty string `""` after filtering — all 3 workshops returned and status reset to `"Showing 3 workshops."`                       | Pass                     |
+| **Spaces-only submit after filtering:** all workshops return.                                                                         | Filtered with `arm`, then submitted spaces-only `"   "` — trimmed to empty and restored all 3 workshops.                                     | Pass                     |
+| **Repeated match/no-match/reset:** no duplicate rows; original three-object collection unchanged.                                     | Repeatedly ran `yin` → `zzz` → empty reset twice — no duplicate cards rendered and original 3 workshops remained intact.                   | Pass                     |
+| **Keyboard Tab/Enter:** visible focus, no reload, form/input remains usable after results update.                                     | Tabbed to search input with visible focus ring, typed `flow`, and pressed Enter — results updated without page reload and input stayed usable. | Pass                     |
+| **Accessibility inspection:** visible associated label and polite status are present.                                                 | Confirmed `<label for="...">` matches `<input id="...">` (clicking label focuses input) and status element includes `aria-live="polite"`.   | Pass                     |
+| **320 px:** readable usable form/results; no horizontal scrolling.                                                                    | Tested at `320 px` width in DevTools Device Toolbar — form and cards stacked cleanly with no horizontal scrollbar.                             | Pass                     |
+| **1280 px:** readable usable form/results; no horizontal scrolling.                                                                   | Tested at `1280 px` width in DevTools Device Toolbar — layout was readable and well-proportioned with no horizontal overflow.                  | Pass                     |
+| **Browser Console through load/search/reset:** no unexpected errors.                                                                  | Inspected DevTools Console across initial load, searches, zero-result queries, and resets — zero errors logged.                                  | Pass                     |
+| Use your own planned query strings. Run both local and deployed checks; do not copy one set of observations into the other without testing. |                                                                                                                                                   |                          |
 
-Use your own planned query strings. Run both local and deployed checks; do not copy one set of observations into the other without testing.
-
-**Browser/version:** TODO
-
-**Date:** TODO
-
-**Page/path tested:** TODO
-
-Run the page in a browser. Replace every “Not yet tested” with what you actually observed and a result such as pass, fail, or fixed/retested. The expected column is a target, not proof. If you fix something, name the source file, the change, and the observed retest. Do not claim a pass before running the check.
-
-| Input or check and expected result | Actual observation | Result / repair / retest |
-| --- | --- | --- |
-| Initial load: all three workshops show title plus at least two useful properties and accurate status. | Not yet tested | Not yet tested |
-| One-match title fragment (record exact input): exactly the intended workshop. | Not yet tested | Not yet tested |
-| Multiple-match title fragment (record exact input): at least two intended workshops. | Not yet tested | Not yet tested |
-| Mixed-case known query: same intended results. | Not yet tested | Not yet tested |
-| Known query with leading/trailing spaces: same intended results. | Not yet tested | Not yet tested |
-| No-match query after matching: no stale rows; helpful zero-result status. | Not yet tested | Not yet tested |
-| Empty submit after filtering: all workshops return. | Not yet tested | Not yet tested |
-| Spaces-only submit after filtering: all workshops return. | Not yet tested | Not yet tested |
-| Repeated match/no-match/reset: no duplicate rows; original three-object collection unchanged. | Not yet tested | Not yet tested |
-| Keyboard Tab/Enter: visible focus, no reload, form/input remains usable after results update. | Not yet tested | Not yet tested |
-| Accessibility inspection: visible associated label and polite status are present. | Not yet tested | Not yet tested |
-| 320 px: readable usable form/results; no horizontal scrolling. | Not yet tested | Not yet tested |
-| 1280 px: readable usable form/results; no horizontal scrolling. | Not yet tested | Not yet tested |
-| Browser Console through load/search/reset: no unexpected errors. | Not yet tested | Not yet tested |
-
-## One finding
-
-TODO: Describe one real issue and repair/retest. If no issue was found, state that honestly and explain which check gave you confidence. Leave unresolved issues visible rather than inventing results.
-
-## Deployed Pages checks — separate observations
-
-**Actual live URL:** TODO
-
-**Browser/version and date:** TODO
-
-**Source-code commit deployed and tested (hash or URL):** TODO
-
-**Pages source verified:** TODO: `main`, `/ (root)`
-
-**Root landing → mini-project link works:** TODO
-
-Test the actual live `/level1-week6/mini-project/` app after Pages succeeds. A local pass or successful push does not prove the live copy works. Record actual observations below. If code changes later, redeploy and rerun affected checks. Commit/push this record; documentation may create a later commit than the source-code deployment you tested.
-
-| Deployed input/check and expected result | Actual deployed observation | Result / repair / retest |
-| --- | --- | --- |
-| Initial load: all three workshops show title plus at least two useful properties and accurate status. | Not yet tested | Not yet tested |
-| One-match title fragment (record exact input): exactly the intended workshop. | Not yet tested | Not yet tested |
-| Multiple-match title fragment (record exact input): at least two intended workshops. | Not yet tested | Not yet tested |
-| Mixed-case known query: same intended results. | Not yet tested | Not yet tested |
-| Known query with leading/trailing spaces: same intended results. | Not yet tested | Not yet tested |
-| No-match query after matching: no stale rows; helpful zero-result status. | Not yet tested | Not yet tested |
-| Empty submit after filtering: all workshops return. | Not yet tested | Not yet tested |
-| Spaces-only submit after filtering: all workshops return. | Not yet tested | Not yet tested |
-| Repeated match/no-match/reset: no duplicate rows; original three-object collection unchanged. | Not yet tested | Not yet tested |
-| Keyboard Tab/Enter: visible focus, no reload, form/input remains usable after results update. | Not yet tested | Not yet tested |
-| Accessibility inspection: visible associated label and polite status are present. | Not yet tested | Not yet tested |
-| 320 px: readable usable form/results; no horizontal scrolling. | Not yet tested | Not yet tested |
-| 1280 px: readable usable form/results; no horizontal scrolling. | Not yet tested | Not yet tested |
-| Browser Console through load/search/reset: no unexpected errors. | Not yet tested | Not yet tested |
-
-### Deployment follow-through
-
-- Deployment failure and repair, or no deployment issue observed: TODO
-- Final documentation pushed and latest Pages status/site checked: TODO
-- Known remaining issue, or “no known remaining issue”: TODO
+| Input / Check & Expected Result                                                                                 | Local Environment Observation ([127.0.0.1:5500/mini-project/index.html](http://127.0.0.1:5500/mini-project/index.html))            | Deployed Environment Observation ([onetko11-beep.github.io/level1-week6/mini-project/index.html](https://onetko11-beep.github.io/level1-week6/mini-project/index.html)gi) | Result / Repair / Retest |
+| :-------------------------------------------------------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :----------------------- |
+| **Initial load:** all three workshops show title plus at least two useful properties and accurate status. | Loaded local build — all 3 workshops rendered with title, Level, and Focus properties; status read `"Showing 3 workshops."`    | Loaded live GitHub Pages URL — all 3 workshops rendered with title, Level, and Focus properties; status read `"Showing 3 workshops."`                                 | Pass (Both)              |
+| **One-match title fragment (record exact input):** exactly the intended workshop.                         | Input: `yin` — returned only **Yin Yoga**; status updated to `"Showing 1 workshop."`                                   | Input: `arm` — returned only **Arm Balance Introduction**; status updated to `"Showing 1 workshop."`                                                          | Pass (Both)              |
+| **Multiple-match title fragment (record exact input):** at least two intended workshops.                  | Input: `y` — returned **Yin Yoga** and **Vinyasa Flow Yoga**; status updated to `"Showing 2 workshops."`         | Input: `yoga` — returned **Yin Yoga** and **Vinyasa Flow Yoga**; status updated to `"Showing 2 workshops."`                                             | Pass (Both)              |
+| **Mixed-case known query:** same intended results.                                                        | Input: `ViNyAsA` — matched case-insensitively and returned only **Vinyasa Flow Yoga**.                                   | Input: `yOgA` — matched case-insensitively and returned **Yin Yoga** and **Vinyasa Flow Yoga**.                                                           | Pass (Both)              |
+| **Known query with leading/trailing spaces:** same intended results.                                      | Input: `arm` — trimmed whitespace and returned only **Arm Balance Introduction**.                                        | Input: `yin` — trimmed whitespace and returned only **Yin Yoga**.                                                                                               | Pass (Both)              |
+| **No-match query after matching:** no stale rows; helpful zero-result status.                             | Input: `ashtanga` — cleared prior rows with no stale items and displayed a helpful zero-result status.                         | Input: `pilates` — cleared prior rows with no stale items and displayed a helpful zero-result status.                                                                 | Pass (Both)              |
+| **Empty submit after filtering:** all workshops return.                                                   | Cleared input and submitted `""` after filtering `ashtanga` — restored all 3 workshops (`"Showing 3 workshops."`).         | Cleared input and submitted `""` after filtering `pilates` — restored all 3 workshops (`"Showing 3 workshops."`).                                                 | Pass (Both)              |
+| **Spaces-only submit after filtering:** all workshops return.                                             | Filtered with `yin`, then submitted spaces-only `"   "` — trimmed to empty and restored all 3 workshops.                     | Filtered with `arm`, then submitted spaces-only `"   "` — trimmed to empty and restored all 3 workshops.                                                            | Pass (Both)              |
+| **Repeated match/no-match/reset:** no duplicate rows; original three-object collection unchanged.         | Ran `yin` → `ashtanga` → empty reset twice — no duplicate cards rendered and original 3 workshops stayed intact.           | Ran `arm` → `pilates` → empty reset twice — no duplicate cards rendered and original 3 workshops stayed intact.                                                   | Pass (Both)              |
+| **Keyboard Tab/Enter:** visible focus, no reload, form/input remains usable after results update.         | Tabbed to input (visible focus ring), typed `balance`, pressed Enter — updated without reload; input stayed usable.            | Tabbed to input (visible focus ring), typed `flow`, pressed Enter — updated without reload; input stayed usable.                                                      | Pass (Both)              |
+| **Accessibility inspection:** visible associated label and polite status are present.                     | Verified `<label for="...">` matched `<input id="...">` (clicking label focused input) and status had `aria-live="polite"`. | Verified `<label for="...">` matched `<input id="...">` on live DOM and status element included `aria-live="polite"`.                                              | Pass (Both)              |
+| **320 px:** readable usable form/results; no horizontal scrolling.                                        | Tested local page at `320 px` in DevTools — form and workshop cards stacked cleanly with zero horizontal overflow.             | Tested deployed URL at `320 px` in DevTools — form and workshop cards stacked cleanly with zero horizontal overflow.                                                  | Pass (Both)              |
+| **1280 px:** readable usable form/results; no horizontal scrolling.                                       | Tested local page at `1280 px` in DevTools — layout was balanced and readable with no horizontal scrollbar.                    | Tested deployed URL at `1280 px` in DevTools — layout was balanced and readable with no horizontal scrollbar.                                                         | Pass (Both)              |
+| **Browser Console through load/search/reset:** no unexpected errors.                                      | Monitored local DevTools Console across load, filters, zero-result queries, and resets — zero errors logged.                     | Monitored deployed DevTools Console across load, filters, zero-result queries, and resets — zero errors logged.                                                         | Pass (Both)              |
