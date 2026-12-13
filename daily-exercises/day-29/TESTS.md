@@ -1,31 +1,29 @@
 # Day 29: test record
 
+**Browser/version:** Chrome 159.0.8154.59 (Official Build) (64-bit)
 
+**Date:** 12/13.26
 
-**Browser/version:** TODO
-
-**Date:** TODO
-
-**Page/path tested:** TODO
+**Page/path tested: [127.0.0.1:5500/daily-exercises/day-29/index.html](http://127.0.0.1:5500/daily-exercises/day-29/index.html)**
 
 Run the page in a browser. Replace every “Not yet tested” with what you actually observed and a result such as pass, fail, or fixed/retested. The expected column is a target, not proof. If you fix something, name the source file, the change, and the observed retest. Do not claim a pass before running the check.
 
-| Input or check and expected result | Actual observation | Result / repair / retest |
-| --- | --- | --- |
-| Initial load: all three objects and their properties appear with accurate status. | Not yet tested | Not yet tested |
-| One-match query (record exact input): only the intended object appears. | Not yet tested | Not yet tested |
-| Multiple-match query (record exact input): at least two intended objects appear. | Not yet tested | Not yet tested |
-| Mixed-case version of a known query: same matches. | Not yet tested | Not yet tested |
-| Known query with surrounding spaces: same matches. | Not yet tested | Not yet tested |
-| No-match query after a match: zero rows; old rows removed; helpful status. | Not yet tested | Not yet tested |
-| Submit empty input after filtering: all three objects return. | Not yet tested | Not yet tested |
-| Submit spaces-only input after filtering: all three objects return. | Not yet tested | Not yet tested |
-| Repeat known/no-match/reset searches: no duplicate or stale rows; source remains three objects. | Not yet tested | Not yet tested |
-| Function check: returned collection is a new array; original records are unchanged. | Not yet tested | Not yet tested |
-| Tab/Enter: visible focus, submit without reload, input remains usable. | Not yet tested | Not yet tested |
-| 320 px and 1280 px: usable controls/results without horizontal scrolling. | Not yet tested | Not yet tested |
-| Console through load/search/reset: no unexpected JavaScript errors. | Not yet tested | Not yet tested |
+| Input or check and expected result                                                              | Actual observation                                                                                                                                                                                                                                                                                         | Result / repair / retest |
+| ----------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------ |
+| Initial load: all three objects and their properties appear with accurate status.               | Cedar Creek Sketching, Cedar Creek Trail Walk, and Midnight Chess Endgame all showed with accurate status. No errors in the Console.                                                                                                                                                                       | Pass                     |
+| One-match query (record exact input): only the intended object appears.                         | Entered Endgame into the Search field only Midnight Chess Engame showed as result.                                                                                                                                                                                                                         | Pass                     |
+| Multiple-match query (record exact input): at least two intended objects appear.                | Entered "Creek". Returned Cedar Creek Sketching and Cedar Creek Trail Walk.                                                                                                                                                                                                                                | Pass                     |
+| Mixed-case version of a known query: same matches.                                              | Tested Sketch, sketch, SkEtCh. All variations returned Cedar Creek Sketching.                                                                                                                                                                                                                              | Pass                     |
+| Known query with surrounding spaces: same matches.                                              | Entered     sketch     . Returned Cedar Creek Sketching.                                                                                                                                                                                                                                             | Pass                     |
+| No-match query after a match: zero rows; old rows removed; helpful status.                      | Entered as;dalkjfa after a successful return and got the polite answer, however the search field doesn't reset after a search.                                                                                                                                                                             | Pass                     |
+| Submit empty input after filtering: all three objects return.                                   | All three objects return after an empty field test                                                                                                                                                                                                                                                         | Pass                     |
+| Submit spaces-only input after filtering: all three objects return.                             | Submitting all spaces after a return of all objects leaves all objects listed.                                                                                                                                                                                                                             | Pass                     |
+| Repeat known/no-match/reset searches: no duplicate or stale rows; source remains three objects. | sketch entered multiple times returns Cedar Creek Sketching each time. No match Query zzzzzz returns "No matching activities found. Try another keyword or submit an empty search to show all. Empty field leaves all three activities in place. Source data stays the same across every search and reset. | Pass                     |
+| Function check: returned collection is a new array; original records are unchanged.             | Pattern is not mutated.                                                                                                                                                                                                                                                                                    | Pass                     |
+| Tab/Enter: visible focus, submit without reload, input remains usable.                          | Tab, enter, focus function as expected                                                                                                                                                                                                                                                                     | Pass                     |
+| 320 px and 1280 px: usable controls/results without horizontal scrolling.                       | When changing screen size text and fields remain dynamic.                                                                                                                                                                                                                                                  | Pass                     |
+| Console through load/search/reset: no unexpected JavaScript errors.                             | No JavaScript errors.                                                                                                                                                                                                                                                                                      | Pass                     |
 
 ## One finding
 
-TODO: Describe one real issue and repair/retest. If no issue was found, state that honestly and explain which check gave you confidence. Leave unresolved issues visible rather than inventing results.
+The site functioned as expected through the test plan. However, I would expect the search bar to clear after completing a test. I would test for that behavior.
