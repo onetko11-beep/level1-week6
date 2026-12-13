@@ -3,15 +3,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Day 29 — incomplete starter</title>
+  <title>Day 29 — Activity Finder</title>
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
 <body>
-  <header><h1>Day 29 — TODO: your own title</h1></header>
+  <header><h1>Day 29 — Activity Finder</h1></header>
   <main>
-    <p>Incomplete starter. Follow this folder's README and complete its test record.</p>
-    <!-- TODO: build the required semantic content and accessible controls/results. -->
+    <form id="activity-search-form">
+      <label for="activity-query">Search activities by title</label>
+      <input id="activity-query" name="query" type="search" placeholder="e.g., sketch">
+      <button type="submit">Search</button>
+    </form>
+
+    <p id="status-message" aria-live="polite"></p>
+    <ul id="activity-results"></ul>
   </main>
   <footer><p><a href="../index.html">Back to daily exercises</a></p></footer>
 </body>
